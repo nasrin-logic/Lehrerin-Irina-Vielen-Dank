@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You, Teacher</title>
+<style>
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #1b1f4b, #6a3d7c);
+    font-family: Georgia, serif; overflow: hidden;
+  }
+  .card {
+    position: relative; z-index: 1; box-sizing: border-box; width: min(90%, 520px);
+    padding: 36px 28px; text-align: center; background: #fffaf3; color: #3a2b4d;
+    border-radius: 18px; border: 4px double #d4a84f; box-shadow: 0 20px 50px #0008;
+    animation: rise 1.2s ease-out;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(30px, 8vw, 44px); color: #8e2c63; }
+  p { font-size: 18px; line-height: 1.6; }
+  .icon { font-size: 56px; }
+  .petal { position: fixed; top: -40px; animation: fall linear infinite; }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  #open { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; z-index: 3;
+    border: 0; background: none; font-size: 130px; cursor: pointer; animation: bounce 1s infinite alternate; }
+  body:not(.on) .card { visibility: hidden; }
+  body:not(.on) .card, body:not(.on) .card * { animation: none; }
+  .card p { opacity: 0; }
+  .on .card p { animation: show 1s forwards; }
+  .on .card p:nth-of-type(2) { animation-delay: 1s; }
+  .on .card p:nth-of-type(3) { animation-delay: 2.2s; }
+  .on .card p:nth-of-type(4) { animation-delay: 3.4s; }
+  .icon, h1 { animation: beat 1.6s ease-in-out infinite; }
+  .heart { position: fixed; left: 50%; top: 50%; z-index: 2; pointer-events: none; animation: burst 1.8s ease-out forwards; }
+  @keyframes bounce { to { transform: translateY(-18px) rotate(4deg); } }
+  @keyframes show { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; } }
+  @keyframes beat { 50% { transform: scale(1.08); } }
+  @keyframes burst { to { transform: translate(var(--x), var(--y)) scale(1.6); opacity: 0; } }
+</style>
+</head>
+<body>
+  <button id="open" aria-label="Open your card">💌</button>
+  <div class="card">
+    <div class="icon">🌹📚</div>
+    <h1>Thank You!</h1>
+    <p><strong id="teacher">Dear Teacher,</strong></p>
+    <p>Our course is now complete, and I want to thank you for your patience,
+       your kindness and everything you taught me.</p>
+    <p>You made learning easier and gave me confidence. I will not forget it.</p>
+    <p>With respect and best wishes,<br><strong id="student">Your student</strong></p>
+  </div>
+  <script>
+    // Change these two names
+    const teacherName = "Teacher";
+    const studentName = "Your student";
+
+    document.getElementById("teacher").textContent = "Dear " + teacherName + ",";
+    document.getElementById("student").textContent = studentName;
+
+    const shapes = ["🌸", "✨", "🌼", "💐"];
+    for (let i = 0; i < 25; i++) {
+      const s = document.createElement("span");
+      s.className = "petal";
+      s.textContent = shapes[i % shapes.length];
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = 16 + Math.random() * 18 + "px";
+      s.style.animationDuration = 6 + Math.random() * 6 + "s";
+      s.style.animationDelay = -Math.random() * 10 + "s";
+      document.body.appendChild(s);
+    }
+
+    document.getElementById("open").onclick = function () {
+      this.remove();
+      document.body.classList.add("on");
+      for (let i = 0; i < 40; i++) {
+        const h = document.createElement("span");
+        h.className = "heart";
+        h.textContent = ["❤️", "💖", "⭐"][i % 3];
+        h.style.setProperty("--x", (Math.random() - 0.5) * 100 + "vw");
+        h.style.setProperty("--y", (Math.random() - 0.5) * 100 + "vh");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1800);
+      }
+    };
+  </script>
+</body>
+</html>
