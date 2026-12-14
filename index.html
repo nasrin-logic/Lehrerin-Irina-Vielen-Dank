@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vielen Dank, Lehrerin Irina</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap">
 <style>
   body {
     margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
     background: linear-gradient(135deg, #1b1f4b, #6a3d7c);
-    font-family: Georgia, serif; overflow: hidden;
+    font-family: Georgia, serif; overflow-x: hidden; padding: 16px 0;
   }
   .card {
     position: relative; z-index: 1; box-sizing: border-box; width: min(90%, 520px);
@@ -38,27 +39,30 @@
   @keyframes show { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; } }
   @keyframes beat { 50% { transform: scale(1.08); } }
   @keyframes burst { to { transform: translate(var(--x), var(--y)) scale(1.6); opacity: 0; } }
+
+  body { background: radial-gradient(circle at top, #8a3f7d, #2a1745 55%, #0f0a26); font-family: "Cormorant Garamond", Georgia, serif; }
+  .card { padding: 30px 26px; border: 3px solid transparent; border-radius: 24px; color: #4a2b45;
+    background: linear-gradient(160deg, #fffdf8, #ffeef3) padding-box,
+      linear-gradient(135deg, #b8860b, #ffe9a8, #b8860b, #ffe9a8, #b8860b) border-box;
+    box-shadow: 0 0 40px #ffd97a66, 0 25px 60px #000a; }
+  h1 { font-weight: 700; font-size: clamp(36px, 10vw, 52px); line-height: 1.2; color: #a3195b; }
+  p { font-size: 20px; line-height: 1.45; margin: 12px 0; }
+  .icon { font-size: 46px; }
+  #teacher { font-weight: 700; font-size: 26px; color: #9a6b00; }
+  #student { font-weight: 700; font-size: 28px; color: #a3195b; }
+  .on .card p:nth-of-type(6) { animation-delay: 5.8s; }
 </style>
 </head>
 <body>
-  <button id="open" aria-label="Open your card">💌</button>
+  <button id="open" aria-label="Karte öffnen">💌</button>
   <div class="card">
-    <div class="icon">🌹📚</div>
+    <div class="icon">💐🎓💐</div>
     <h1>Vielen Dank!</h1>
-    <p><strong id="teacher">Lehrerin Irina,</strong></p>
-    <p>Vielen Dank für Ihre Geduld, Ihre Freundlichkeit und alles, was Sie uns gezeigt haben.</p>
-    <p>Sie haben das Lernen für uns leichter gemacht und uns Selbstvertrauen gegeben. Das werde ich nicht vergessen.</p>
-    <p>Sie sind die beste Lehrerin, die ich kennengelernt habe.</p>
-    <p>Mit herzlichen Grüßen,<br><strong id="student">Nasrin</strong></p>
+    <p><strong id="teacher">Liebe Frau Irina,</strong></p>
+    <p>Vielen Dank für Ihre Geduld, Ihre Freundlichkeit und alles, Sie sind die beste Lehrerin, die ich kennengelernt habe.</p>
+    <p>Herzliche Grüße<br><strong id="student">Nasrin</strong></p>
   </div>
   <script>
-    // Change these two names
-    const teacherName = "Teacher";
-    const studentName = "Your student";
-
-    document.getElementById("Lehrerin Irina").textContent = "Dear " + teacherName + ",";
-    document.getElementById("Nasrin").textContent = studentName;
-
     const shapes = ["🌸", "✨", "🌼", "💐"];
     for (let i = 0; i < 25; i++) {
       const s = document.createElement("span");
